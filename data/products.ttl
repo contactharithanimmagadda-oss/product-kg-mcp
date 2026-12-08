@@ -1,0 +1,61 @@
+@prefix pk:   <http://example.org/productkg#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------
+# Made-up sample data for a fictional manufacturer.
+# No real company or customer data.
+# ---------------------------------------------------------------
+
+# --- Source documents -------------------------------------------
+pk:DS_2024 a pk:Datasheet ; rdfs:label "Product catalogue 2024 (PDF)" .
+pk:DS_2025 a pk:Datasheet ; rdfs:label "Datasheet update 2025 (PDF)" .
+
+# --- Products ---------------------------------------------------
+pk:AquaLine200 a pk:CentrifugalPump ; rdfs:label "AquaLine 200" .
+pk:AquaLine300 a pk:CentrifugalPump ; rdfs:label "AquaLine 300" .
+pk:DeepSub50   a pk:SubmersiblePump ; rdfs:label "DeepSub 50" .
+pk:DriveM4     a pk:Motor           ; rdfs:label "Drive M4" .
+
+# --- Variant records (one per statement in one document) --------
+pk:rec_al200_a a pk:VariantRecord ;
+    pk:ofProduct pk:AquaLine200 ; pk:articleNumber "AL-200-04" ;
+    pk:ratedPowerKW "2.2"^^xsd:decimal ; pk:voltageV 400 ;
+    pk:source pk:DS_2024 ; pk:page 12 .
+
+pk:rec_al200_b a pk:VariantRecord ;
+    pk:ofProduct pk:AquaLine200 ; pk:articleNumber "AL-200-23" ;
+    pk:ratedPowerKW "2.2"^^xsd:decimal ; pk:voltageV 230 ;
+    pk:source pk:DS_2024 ; pk:page 12 .
+
+pk:rec_al300_a a pk:VariantRecord ;
+    pk:ofProduct pk:AquaLine300 ; pk:articleNumber "AL-300-04" ;
+    pk:ratedPowerKW "4.0"^^xsd:decimal ; pk:voltageV 400 ;
+    pk:source pk:DS_2024 ; pk:page 14 .
+
+# Same article number, different power in the 2025 update:
+# a deliberate conflict, like real datasheets sometimes have.
+pk:rec_al300_b a pk:VariantRecord ;
+    pk:ofProduct pk:AquaLine300 ; pk:articleNumber "AL-300-04" ;
+    pk:ratedPowerKW "5.5"^^xsd:decimal ; pk:voltageV 400 ;
+    pk:source pk:DS_2025 ; pk:page 3 .
+
+pk:rec_ds50_a a pk:VariantRecord ;
+    pk:ofProduct pk:DeepSub50 ; pk:articleNumber "DS-50-23" ;
+    pk:ratedPowerKW "0.75"^^xsd:decimal ; pk:voltageV 230 ;
+    pk:source pk:DS_2025 ; pk:page 7 .
+
+pk:rec_m4_a a pk:VariantRecord ;
+    pk:ofProduct pk:DriveM4 ; pk:articleNumber "M4-400" ;
+    pk:ratedPowerKW "4.0"^^xsd:decimal ; pk:voltageV 400 ;
+    pk:source pk:DS_2025 ; pk:page 21 .
+
+# --- Machines (where a product should be installed) -------------
+pk:CoolingUnitA a pk:Machine ; rdfs:label "Cooling unit A" ;
+    pk:supplyVoltageV 400 ; pk:maxPowerKW "3.0"^^xsd:decimal .
+
+pk:WellStationB a pk:Machine ; rdfs:label "Well station B" ;
+    pk:supplyVoltageV 230 ; pk:maxPowerKW "1.5"^^xsd:decimal .
+
+pk:PumpStationC a pk:Machine ; rdfs:label "Pump station C" ;
+    pk:supplyVoltageV 400 ; pk:maxPowerKW "5.0"^^xsd:decimal .

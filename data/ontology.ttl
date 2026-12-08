@@ -1,0 +1,34 @@
+@prefix pk:   <http://example.org/productkg#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------
+# Small ontology for industrial product knowledge.
+# Classes describe WHAT exists, properties describe HOW things relate.
+# ---------------------------------------------------------------
+
+# --- Classes (with a small hierarchy) ---------------------------
+pk:Product          a rdfs:Class ; rdfs:label "Product" .
+pk:Pump             a rdfs:Class ; rdfs:subClassOf pk:Product ; rdfs:label "Pump" .
+pk:CentrifugalPump  a rdfs:Class ; rdfs:subClassOf pk:Pump ;    rdfs:label "Centrifugal pump" .
+pk:SubmersiblePump  a rdfs:Class ; rdfs:subClassOf pk:Pump ;    rdfs:label "Submersible pump" .
+pk:Motor            a rdfs:Class ; rdfs:subClassOf pk:Product ; rdfs:label "Motor" .
+
+pk:VariantRecord    a rdfs:Class ;
+    rdfs:label "Variant record" ;
+    rdfs:comment "One statement about one product variant, as written in one source document. Keeping the source per record is what makes answers explainable." .
+
+pk:Datasheet        a rdfs:Class ; rdfs:label "Datasheet" .
+pk:Machine          a rdfs:Class ; rdfs:label "Machine (target installation)" .
+
+# --- Properties -------------------------------------------------
+pk:ofProduct      a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range pk:Product .
+pk:articleNumber  a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range xsd:string .
+pk:ratedPowerKW   a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range xsd:decimal .
+pk:voltageV       a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range xsd:integer .
+pk:source         a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range pk:Datasheet .
+pk:page           a rdf:Property ; rdfs:domain pk:VariantRecord ; rdfs:range xsd:integer .
+
+pk:supplyVoltageV a rdf:Property ; rdfs:domain pk:Machine ; rdfs:range xsd:integer .
+pk:maxPowerKW     a rdf:Property ; rdfs:domain pk:Machine ; rdfs:range xsd:decimal .
