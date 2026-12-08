@@ -91,4 +91,4 @@ To use it from an MCP-capable desktop client, register the command `python -m pr
 
 ## How it was built
 
-Built in December 2026 as a personal learning project, with help from an AI assistant. I reviewed every file and can explain the design choices.
+Initially experimented locally in October. Built in December 2026 as a personal learning project, with help from an AI assistant. I reviewed every file and can explain the design choices.
